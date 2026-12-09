@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.MainController">
+
+    <top>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="12" right="14" bottom="6" left="14"/>
+            </padding>
+            <Label text="VerdeUrbano - Sistema de gestión de solicitudes de jardinería"/>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Buscar:"/>
+                <TextField fx:id="txtBuscar" promptText="Código o nombre del solicitante..." HBox.hgrow="ALWAYS"/>
+                <Label text="Tipo:"/>
+                <ComboBox fx:id="cmbFiltroTipo" prefWidth="130"/>
+                <Button text="Nueva Solicitud" onAction="#abrirNuevaSolicitud"/>
+                <Button text="Editar" onAction="#abrirEditarSolicitud"/>
+                <Button text="Avanzar Estado" onAction="#avanzarEstado"/>
+                <Button text="Eliminar" onAction="#eliminarSolicitud"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="10" right="14" bottom="14" left="14"/>
+            </padding>
+            <TableView fx:id="tablaOrdenes" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="110"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="90"/>
+                    <TableColumn fx:id="colSolicitante" text="Entidad Relacionada" prefWidth="240"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="130"/>
+                    <TableColumn fx:id="colValor" text="Valor Calculado ($)" prefWidth="160"/>
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+            </TableView>
+
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label fx:id="lblEstado" text="Listo."/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
